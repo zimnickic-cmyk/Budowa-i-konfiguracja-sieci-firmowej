@@ -1,4 +1,4 @@
-[🇬🇧 English](02-LLD.md) | [🇵🇱 Polski](/pl/02-LLD.md)
+[🇬🇧 English](02-LLD.md) | [🇵🇱 Polski](docs/pl/02-LLD.md)
 
 # LLD — Low-Level Design (Small Business Network)
 
