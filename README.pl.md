@@ -33,6 +33,18 @@ Dokumentacja architektoniczna, zanonimizowane eksporty konfiguracji RouterOS ora
 | Kopie zapasowe | QNAP TS-464eU-8G (`NAS-BCK-01`) | Dedykowany cel backupu (`VLAN 50`) i mgmt (`VLAN 99`) |
 | Automatyzacja | PowerShell (`Import_usersAD.ps1`) | Masowe zakładanie kont użytkowników w AD |
 
+## VLAN & IPAM Overview
+
+| ID VLAN | Nazwa sieci | Podsieć / Maska | Brama domyślna | Zakres DHCP | DNS (DHCP) | Przeznaczenie i polityka |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| `10` | `PRACOWNICY` | `192.168.10.0/24` | `192.168.10.1` | `.100–.200` | `192.168.30.10` | Stacje robocze LAN (10x PC) i firmowe Wi-Fi |
+| `20` | `GOSCIE` | `192.168.20.0/24` | `192.168.20.1` | `.50–.250` | `1.1.1.1, 8.8.8.8` | Odizolowane Wi-Fi (wyłącznie Internet) |
+| `30` | `SERWERY` | `192.168.30.0/24` | `192.168.30.1` | Wyłączone | `192.168.30.10` | Kontroler domeny AD DS/DNS oraz pliki |
+| `40` | `DRUKARKI` | `192.168.40.0/24` | `192.168.40.1` | Wyłączone | `192.168.30.10` | Drukarki sieciowe i MFP |
+| `50` | `BACKUP` | `192.168.50.0/24` | Brak (tylko L2) | Wyłączone | Brak | Ruch kopii zapasowych (`Dell NIC2` ↔ `QNAP Port 1`) |
+| `99` | `MANAGEMENT` | `192.168.99.0/24` | `192.168.99.1` | Wyłączone | `192.168.30.10` | Zarządzanie urządzeniami, iDRAC, NAS mgmt |
+| `999` | `PARKING` | Brak (Blackhole) | Brak | Wyłączone | Brak | Nieużywane porty i Native VLAN na trunkach |
+
 ## Spis dokumentacji (Documentation Index)
 
 * [01-HLD.md — Architektura wysokopoziomowa (HLD)](docs/pl/01-HLD.md) — cele projektu, strefy bezpieczeństwa VLAN i główne założenia przepływu ruchu.
