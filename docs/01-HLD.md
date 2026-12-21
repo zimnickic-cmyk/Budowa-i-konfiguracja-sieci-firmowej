@@ -1,3 +1,5 @@
+[🇬🇧 English](../03-firewall-acl.md) | [🇵🇱 Polski](03-firewall-acl.md)
+
 # HLD — Small Business Network Architecture
 
 ## 1. Project Objective
