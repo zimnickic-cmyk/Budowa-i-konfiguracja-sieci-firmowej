@@ -1,3 +1,5 @@
+[🇬🇧 English](../02-LLD.md) | [🇵🇱 Polski](02-LLD.md)
+
 # LLD — Low-Level Design (Small Business Network)
 
 ## 1. VLAN & IP Addressing Plan (IPAM)
