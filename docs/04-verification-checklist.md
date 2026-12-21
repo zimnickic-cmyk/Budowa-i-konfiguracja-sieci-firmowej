@@ -1,3 +1,5 @@
+[🇬🇧 English](04-verification-checklist.md) | [🇵🇱 Polski](pl/04-verification-checklist.md)
+
 # Verification Checklist — Corporate MikroTik & AD Network
 
 ## Test Metadata
