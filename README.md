@@ -50,12 +50,18 @@ Architecture documentation, sanitized RouterOS exports, and automation scripts f
 
 ## Repository Layout
 ```text
-├── README.md
+├── README.md                         # Wersja EN (domyślna)
+├── README.pl.md                      # Wersja PL
 ├── docs/
-│   ├── 01-HLD.md
-│   ├── 02-LLD.md
-│   ├── 03-firewall-acl.md
-│   └── 04-verification-checklist.md
+│   ├── 01-HLD.md                     # EN — High-Level Design
+│   ├── 02-LLD.md                     # EN — Low-Level Design
+│   ├── 03-firewall-acl.md            # EN — Macierz reguł firewalla
+│   ├── 04-verification-checklist.md  # EN — Checklista testów
+│   └── pl/
+│       ├── 01-HLD.md                 # PL — Architektura wysokopoziomowa
+│       ├── 02-LLD.md                 # PL — Projekt szczegółowy (IPAM i porty)
+│       ├── 03-firewall-acl.md        # PL — Macierz reguł firewalla
+│       └── 04-verification-checklist.md # PL — Checklista weryfikacyjna
 ├── diagrams/
 │   ├── network-topology.drawio
 │   └── network-topology.png
