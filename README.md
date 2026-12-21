@@ -64,3 +64,8 @@ Architecture documentation, sanitized RouterOS exports, and automation scripts f
 │   └── AP-PIETRO-02.rsc
 └── scripts/
     └── Import_usersAD.ps1
+```
+## Security & Operational Hygiene
+- Explicit default-deny inter-VLAN forwarding with VLAN 50 excluded from the router trunk.
+- Dedicated VLAN 99 management plane with local service ports (ether10 on RTR-GW-01, ether22 on SW-CORE-01).
+- Pre-commit sanitization review for RouterOS .rsc exports and PowerShell scripts.
