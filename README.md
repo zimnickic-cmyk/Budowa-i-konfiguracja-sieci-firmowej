@@ -1,3 +1,5 @@
+[🇬🇧 English](README.md) | [🇵🇱 Polski](README.pl.md)
+
 # Enterprise Network Lab — MikroTik VLANs, Wi-Fi 6 & Active Directory
 
 Architecture documentation, sanitized RouterOS exports, and automation scripts for a segmented small-business network built around **MikroTik (RB4011iGS, CRS328-24P-4S+RM, cAP ax)**, **Dell PowerEdge R730 (Active Directory / DNS)**, and **QNAP TS-464eU-8G (Backup NAS)**[cite: 3].
