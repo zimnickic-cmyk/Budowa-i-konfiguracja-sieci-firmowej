@@ -1,3 +1,5 @@
+[🇬🇧 English](03-firewall-acl.md) | [🇵🇱 Polski](pl/03-firewall-acl.md)
+
 # Firewall Matrix — MikroTik RB4011iGS (`RTR-GW-01`)
 
 > **Policy Model:** Stateful inspection (`accept established,related,untracked`, `drop invalid`), explicit inter-VLAN allow rules, and a final `drop all` rule at the end of the `forward` chain.
