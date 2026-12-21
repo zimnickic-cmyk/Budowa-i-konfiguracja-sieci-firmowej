@@ -1,4 +1,4 @@
-[🇬🇧 English](../03-firewall-acl.md) | [🇵🇱 Polski](03-firewall-acl.md)
+[🇬🇧 English](01-HLD.md) | [🇵🇱 Polski](pl/01-HLD.md)
 
 # HLD — Small Business Network Architecture
 
