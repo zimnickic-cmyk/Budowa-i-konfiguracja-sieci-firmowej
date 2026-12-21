@@ -1,1 +1,131 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="smb-mikrotik-ad" name="Enterprise Network Topology">
+    <mxGraphModel dx="1618" dy="1026" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1060" background="#0F172A" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;" value="&lt;b style=&#39;font-size:22px;color:#F8FAFC&#39;&gt;ENTERPRISE NETWORK TOPOLOGY &amp;amp; SEGMENTATION ARCHITECTURE&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:13px;color:#94A3B8&#39;&gt;MikroTik RB4011iGS &amp;#8226; CRS328-24P-4S+RM &amp;#8226; CAPsMAN (2x cAP ax) &amp;#8226; Dell PowerEdge R730 (AD DS/DNS) &amp;#8226; QNAP Backup (L2 Isolated)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1500" x="90" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="wan" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#94A3B8;strokeWidth=2;fontColor=#F8FAFC;fontSize=14;" value="&lt;b&gt;ISP / Internet (WAN)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="690" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="rtr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#F97316;strokeWidth=2;fontColor=#F8FAFC;fontSize=13;" value="&lt;b&gt;RTR-GW-01 — MikroTik RB4011iGS&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px;color:#CBD5E1&#39;&gt;Edge Router &amp;#8226; Firewall &amp;#8226; DHCP &amp;#8226; NAT &amp;#8226; CAPsMAN&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#FDBA74&#39;&gt;VLAN 99: 192.168.99.1 | GW .1 for VLAN 10, 20, 30, 40&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="460" x="580" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="rtr_admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C1D95;strokeColor=#C084FC;strokeWidth=1.5;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;Local Admin Port&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;ether10 (Access VLAN 99)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="190" x="1140" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="rtr_park" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#64748B;strokeWidth=1.5;fontColor=#CBD5E1;fontSize=11;dashed=1;" value="&lt;b&gt;Parking / Disabled&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;ether2–9 (PVID 999, off)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="190" x="290" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="sw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#60A5FA;strokeWidth=2;fontColor=#F8FAFC;fontSize=13;" value="&lt;b&gt;SW-CORE-01 — MikroTik CRS328-24P-4S+RM&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px;color:#CBD5E1&#39;&gt;L2/L3 PoE+ Core Switch &amp;#8226; VLANs 10, 20, 30, 40, 50, 99, 999&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#93C5FD&#39;&gt;MGMT: 192.168.99.2 (VLAN 99) | Unused: sfp+2–4, ether18–21 (PVID 999, disabled)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="85" width="560" x="530" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C1D95;strokeColor=#C084FC;strokeWidth=1.5;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;Service Port&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;ether22 (Access VLAN 99)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="55" width="190" x="1180" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan10" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#0C4A6E;strokeColor=#38BDF8;strokeWidth=2;fontColor=#F8FAFC;startSize=42;rounded=1;" value="&lt;b&gt;VLAN 10 — PRACOWNICY (192.168.10.0/24)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#BAE6FD&#39;&gt;GW: .1 | DHCP: .100–.200 | DNS: 192.168.30.10&lt;/span&gt;" vertex="1">
+          <mxGeometry height="175" width="310" x="50" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="pcs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0369A1;strokeColor=#7DD3FC;fontColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;DES9801 – DES9810&lt;/b&gt;&lt;br&gt;10x Lenovo ThinkCentre neo 50t&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;Windows 11 Pro &amp;#8226; ether1–ether10 (Access 10)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="270" x="70" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="corp_wifi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0284C7;strokeColor=none;fontColor=#E0F2FE;fontSize=10;" value="&lt;b&gt;Corporate Wi-Fi SSID&lt;/b&gt; (VLAN 10 via APs)" vertex="1">
+          <mxGeometry height="30" width="270" x="70" y="632" as="geometry" />
+        </mxCell>
+        <mxCell id="aps_box" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#172554;strokeColor=#60A5FA;strokeWidth=2;fontColor=#F8FAFC;startSize=42;rounded=1;" value="&lt;b&gt;Wi-Fi 6 Infrastructure (CAPsMAN)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#E0F2FE&#39;&gt;802.11r/k/v Fast Roaming &amp;#8226; PoE+ Trunks&lt;/span&gt;" vertex="1">
+          <mxGeometry height="180" width="310" x="50" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="ap1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#93C5FD;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;AP-PARTER-01 (cAP ax)&lt;/b&gt;&lt;br&gt;ether23 | PVID 99 | Tagged 10, 20&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;MGMT: 192.168.99.3&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="270" x="70" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="ap2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#93C5FD;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;AP-PIETRO-02 (cAP ax)&lt;/b&gt;&lt;br&gt;ether24 | PVID 99 | Tagged 10, 20&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;MGMT: 192.168.99.4&lt;/span&gt;" vertex="1">
+          <mxGeometry height="50" width="270" x="70" y="815" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan20" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#450A0A;strokeColor=#EF4444;strokeWidth=2;fontColor=#F8FAFC;startSize=42;rounded=1;" value="&lt;b&gt;VLAN 20 — GOSCIE (192.168.20.0/24)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#FECACA&#39;&gt;GW: .1 | DHCP: .50–.250 | DNS: 1.1.1.1, 8.8.8.8&lt;/span&gt;" vertex="1">
+          <mxGeometry height="180" width="250" x="385" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="guest_pol" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7F1D1D;strokeColor=none;fontColor=#FECACA;fontSize=10;" value="ISOLATED — WAN ONLY&lt;br&gt;(RFC1918 BLOCKED)" vertex="1">
+          <mxGeometry height="40" width="210" x="405" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="guest_wifi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#991B1B;strokeColor=#F87171;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;Guest Wi-Fi SSID&lt;/b&gt;&lt;br&gt;Broadcasted by AP-PARTER-01 &amp;amp; AP-PIETRO-02" vertex="1">
+          <mxGeometry height="55" width="210" x="405" y="808" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan40" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#431407;strokeColor=#F97316;strokeWidth=2;fontColor=#F8FAFC;startSize=42;rounded=1;" value="&lt;b&gt;VLAN 40 — DRUKARKI (192.168.40.0/24)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#FED7AA&#39;&gt;GW: .1 | Static | DNS: 192.168.30.10&lt;/span&gt;" vertex="1">
+          <mxGeometry height="175" width="250" x="385" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="prn1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9A3412;strokeColor=#FB923C;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;LEX9150 — Lexmark MS521&lt;/b&gt;&lt;br&gt;ether11 | 192.168.40.10" vertex="1">
+          <mxGeometry height="48" width="210" x="405" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="prn2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9A3412;strokeColor=#FB923C;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;LEX9151 — Lexmark CX922de&lt;/b&gt;&lt;br&gt;ether12 | 192.168.40.11 (MFP)" vertex="1">
+          <mxGeometry height="48" width="210" x="405" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan30" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#083344;strokeColor=#06B6D4;strokeWidth=2;fontColor=#F8FAFC;startSize=42;rounded=1;" value="&lt;b&gt;VLAN 30 — SERWERY (192.168.30.0/24)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#A5F3FC&#39;&gt;GW: .1 | Static | AD DS / DNS / File&lt;/span&gt;" vertex="1">
+          <mxGeometry height="175" width="290" x="660" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="dc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#155E75;strokeColor=#22D3EE;fontColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;SRV-DC-01 — Dell PowerEdge R730&lt;/b&gt;&lt;br&gt;NIC 1 (ether13) &amp;#8226; 192.168.30.10&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;Active Directory &amp;#8226; DNS &amp;#8226; GPO &amp;#8226; File Shares&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="250" x="680" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan50" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#064E3B;strokeColor=#10B981;strokeWidth=2;fontColor=#F8FAFC;startSize=42;rounded=1;" value="&lt;b&gt;VLAN 50 — BACKUP (192.168.50.0/24)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#A7F3D0&#39;&gt;NO GATEWAY &amp;#8226; L2-ONLY ON SWITCH (NOT ON TRUNK)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="180" width="620" x="660" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="dc_bck" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#34D399;fontColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;SRV-DC-01-BCK&lt;/b&gt;&lt;br&gt;Dell R730 (NIC 2)&lt;br&gt;ether14 &amp;#8226; 192.168.50.10/24&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;No Default Gateway&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="230" x="690" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="nas_bck" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#065F46;strokeColor=#34D399;fontColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;NAS-BCK-01&lt;/b&gt;&lt;br&gt;QNAP TS-464eU-8G (Port 1)&lt;br&gt;ether16 &amp;#8226; 192.168.50.20/24&lt;br&gt;&lt;span style=&#39;font-size:10px&#39;&gt;SMB / NFS / iSCSI (No GW)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="230" x="1020" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan99" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#2E1065;strokeColor=#A855F7;strokeWidth=2;fontColor=#F8FAFC;startSize=42;rounded=1;" value="&lt;b&gt;VLAN 99 — MANAGEMENT (192.168.99.0/24)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:10px;color:#E9D5FF&#39;&gt;GW: .1 | Static | Infrastructure &amp;amp; OOB&lt;/span&gt;" vertex="1">
+          <mxGeometry height="175" width="305" x="975" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="idrac" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C1D95;strokeColor=#C084FC;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;SRV-DC-01-IDRAC&lt;/b&gt;&lt;br&gt;Dell iDRAC (OOB)&lt;br&gt;ether15 &amp;#8226; 192.168.99.5" vertex="1">
+          <mxGeometry height="90" width="128" x="995" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="nas_mgmt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C1D95;strokeColor=#C084FC;fontColor=#FFFFFF;fontSize=10;" value="&lt;b&gt;NAS-BCK-01-MGMT&lt;/b&gt;&lt;br&gt;QNAP Port 2&lt;br&gt;ether17 &amp;#8226; 192.168.99.6" vertex="1">
+          <mxGeometry height="90" width="128" x="1137" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#475569;strokeWidth=1.5;fontColor=#F8FAFC;verticalAlign=top;spacingTop=10;" value="&lt;b&gt;Legend &amp;amp; Security Policy&lt;/b&gt;&lt;br&gt;&lt;div style=&#39;text-align:left;padding-left:10px;padding-right:8px;font-size:11px;line-height:1.65&#39;&gt;&lt;span style=&#39;color:#38BDF8&#39;&gt;&amp;#9679;&lt;/span&gt; &lt;b&gt;VLAN 10&lt;/b&gt; — PRACOWNICY (192.168.10.0/24)&lt;br&gt;&lt;span style=&#39;color:#EF4444&#39;&gt;&amp;#9679;&lt;/span&gt; &lt;b&gt;VLAN 20&lt;/b&gt; — GOSCIE (192.168.20.0/24, WAN only)&lt;br&gt;&lt;span style=&#39;color:#06B6D4&#39;&gt;&amp;#9679;&lt;/span&gt; &lt;b&gt;VLAN 30&lt;/b&gt; — SERWERY (192.168.30.0/24, AD/DNS)&lt;br&gt;&lt;span style=&#39;color:#F97316&#39;&gt;&amp;#9679;&lt;/span&gt; &lt;b&gt;VLAN 40&lt;/b&gt; — DRUKARKI (192.168.40.0/24)&lt;br&gt;&lt;span style=&#39;color:#10B981&#39;&gt;&amp;#9679;&lt;/span&gt; &lt;b&gt;VLAN 50&lt;/b&gt; — BACKUP (192.168.50.0/24, L2 only)&lt;br&gt;&lt;span style=&#39;color:#A855F7&#39;&gt;&amp;#9679;&lt;/span&gt; &lt;b&gt;VLAN 99&lt;/b&gt; — MANAGEMENT (192.168.99.0/24)&lt;br&gt;&lt;span style=&#39;color:#64748B&#39;&gt;&amp;#9679;&lt;/span&gt; &lt;b&gt;VLAN 999&lt;/b&gt; — PARKING (Blackhole / Native)&lt;br&gt;&lt;br&gt;&lt;b&gt;Firewall:&lt;/b&gt; Default Deny All Inter-VLAN&lt;br&gt;&lt;b&gt;Backbone:&lt;/b&gt; 10G SFP+ DAC (No VLAN 50)&lt;br&gt;&lt;b&gt;Automation:&lt;/b&gt; scripts/Import_usersAD.ps1&lt;/div&gt;" vertex="1">
+          <mxGeometry height="380" width="325" x="1305" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="e_wan_rtr" edge="1" parent="1" source="wan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#94A3B8;" target="rtr" value="ether1 (WAN)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rtr_park" edge="1" parent="1" source="rtr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#64748B;dashed=1;" target="rtr_park" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rtr_adm" edge="1" parent="1" source="rtr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#A855F7;" target="rtr_admin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rtr_sw" edge="1" parent="1" source="rtr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#F97316;strokeWidth=3;" target="sw" value="10 Gbps SFP+ DAC (sfp-sfpplus1)&#xa;Trunk: 10, 20, 30, 40, 99 | PVID: 999 | NO VLAN 50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_adm" edge="1" parent="1" source="sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#A855F7;" target="sw_admin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_v10" edge="1" parent="1" source="sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#38BDF8;" target="vlan10" value="ether1–10 (Access 10)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_v40" edge="1" parent="1" source="sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#F97316;" target="vlan40" value="ether11–12 (Access 40)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_v30" edge="1" parent="1" source="sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#06B6D4;" target="vlan30" value="ether13 (Access 30)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_v99" edge="1" parent="1" source="sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#A855F7;" target="vlan99" value="ether15, 17 (Access 99)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_aps" edge="1" parent="1" source="sw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#60A5FA;" target="aps_box" value="ether23–24 (PoE+ Trunk)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_aps_v20" edge="1" parent="1" source="aps_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#EF4444;dashed=1;" target="vlan20" value="Tagged VLAN 20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bck_link" edge="1" parent="1" source="dc_bck" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#E2E8F0;labelBackgroundColor=#0F172A;fontSize=10;strokeColor=#10B981;strokeWidth=2.5;" target="nas_bck" value="L2 Backup Only (No Routing)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
 
