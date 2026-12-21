@@ -1,0 +1,67 @@
+[🇬🇧 English](README.md) | [🇵🇱 Polski](README.pl.md)
+
+# Projekt i wdrożenie sieci firmowej — MikroTik VLAN, Wi-Fi 6 i Active Directory
+
+Dokumentacja architektoniczna, zanonimizowane eksporty konfiguracji RouterOS oraz skrypty automatyzacji dla segmentowanej sieci małego przedsiębiorstwa opartej o **MikroTik (RB4011iGS, CRS328-24P-4S+RM, cAP ax)**, **Dell PowerEdge R730 (Active Directory / DNS)** oraz **QNAP TS-464eU-8G (NAS do kopii zapasowych)**.
+
+> **Uwaga dotycząca anonimizacji:** Nazwy hostów, prywatne podsieci RFC1918 oraz eksporty konfiguracji zostały zanonimizowane na potrzeby publikacji w repozytorium. Przed każdym commitem upewnij się, że nie publikujesz haseł, kluczy PSK/VPN ani publicznych adresów IP.
+
+## Podsumowanie wykonawcze (dla rekruterów i Tech Leadów)
+
+* **Zakres:** Zaprojektowanie i wdrożenie segmentowanej sieci firmowej dla 10 stanowisk roboczych Windows 11 Pro, 2 punktów dostępowych Wi-Fi 6 (PoE+), 2 drukarek sieciowych, usług AD DS/DNS oraz odizolowanego magazynu kopii zapasowych.
+* **Kluczowe decyzje architektoniczne:**
+  * **Łącze szkieletowe 10 Gbps (SFP+):** połączenie `RTR-GW-01` (`RB4011iGS`) ↔ `SW-CORE-01` (`CRS328-24P-4S+RM`) dla szybkiego routingu międzystrefowego.
+  * **Izolacja backupu w warstwie L2 (`VLAN 50`):** dedykowane połączenie `Dell NIC2` ↔ `QNAP Port 1` na switchu bez bramy domyślnej i bez przesyłania tego VLAN-u na trunku do routera.
+  * **Hardening portów (`VLAN 999` — Parking):** nieużywane porty są administracyjnie wyłączone (`disabled=yes`) i przypisane do czarnej dziury VLAN; `PVID 999` pełni rolę Native VLAN na trunkach.
+  * **Centralne Wi-Fi (CAPsMAN):** 2 punkty dostępowe `cAP ax` (`AP-PARTER-01`, `AP-PIETRO-02`) z szybkim roamingiem (`802.11r/k/v`) dla sieci firmowej (`VLAN 10`) i gościnnej (`VLAN 20`).
+  * **Tożsamość i automatyzacja:** kontroler domeny Active Directory / DNS na `SRV-DC-01` wspierany przez skrypt PowerShell do masowego importu użytkowników (`scripts/Import_usersAD.ps1`).
+
+## Topologia (HLD)
+
+![Schemat topologii sieci firmowej](diagrams/network-topology.png)
+
+*Plik źródłowy (edytowalny):* [`diagrams/network-topology.drawio`](diagrams/network-topology.drawio)
+
+## Stos technologiczny
+
+| Warstwa | Urządzenie / Platforma | Rola |
+| :--- | :--- | :--- |
+| Router brzegowy | MikroTik RB4011iGS (`RTR-GW-01`) | Routing międzystrefowy, firewall, DHCP, CAPsMAN |
+| Przełącznik rdzeniowy | MikroTik CRS328-24P-4S+RM (`SW-CORE-01`) | Segmentacja 802.1Q, PoE+, izolacja backupu L2 |
+| Sieć bezprzewodowa | MikroTik cAP ax (`AP-PARTER-01`, `AP-PIETRO-02`) | Punkty dostępowe Wi-Fi 6 (parter i piętro) |
+| Serwer / Tożsamość | Dell PowerEdge R730 (`SRV-DC-01`) | AD DS, DNS, udziały plików, zarządzanie iDRAC OOB |
+| Kopie zapasowe | QNAP TS-464eU-8G (`NAS-BCK-01`) | Dedykowany cel backupu (`VLAN 50`) i mgmt (`VLAN 99`) |
+| Automatyzacja | PowerShell (`Import_usersAD.ps1`) | Masowe zakładanie kont użytkowników w AD |
+
+## Struktura repozytorium
+
+```text
+├── README.md                         # Wersja EN (domyślna)
+├── README.pl.md                      # Wersja PL
+├── docs/
+│   ├── 01-HLD.md                     # EN — High-Level Design
+│   ├── 02-LLD.md                     # EN — Low-Level Design
+│   ├── 03-firewall-acl.md            # EN — Macierz reguł firewalla
+│   ├── 04-verification-checklist.md  # EN — Checklista testów
+│   └── pl/
+│       ├── 01-HLD.md                 # PL — Architektura wysokopoziomowa
+│       ├── 02-LLD.md                 # PL — Projekt szczegółowy (IPAM i porty)
+│       ├── 03-firewall-acl.md        # PL — Macierz reguł firewalla
+│       └── 04-verification-checklist.md # PL — Checklista weryfikacyjna
+├── diagrams/
+│   ├── network-topology.drawio
+│   └── network-topology.png
+├── configs/
+│   ├── RTR-GW-01.rsc
+│   ├── SW-CORE-01.rsc
+│   ├── AP-PARTER-01.rsc
+│   └── AP-PIETRO-02.rsc
+└── scripts/
+    └── Import_usersAD.ps1
+```
+
+## Higiena bezpieczeństwa i eksploatacji
+
+* Jawna polityka *default-deny* dla ruchu międzystrefowego z całkowitym wykluczeniem `VLAN 50` z trunków routera.
+* Dedykowana płaszczyzna zarządzania `VLAN 99` z lokalnymi portami serwisowymi (`ether10` na routerze, `ether22` na switchu).
+* Weryfikacja eksportów `.rsc` i skryptów przed wysłaniem ich do repozytorium.
