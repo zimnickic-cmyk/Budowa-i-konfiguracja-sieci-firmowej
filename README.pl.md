@@ -47,10 +47,10 @@ Dokumentacja architektoniczna, zanonimizowane eksporty konfiguracji RouterOS ora
 
 ## Spis dokumentacji (Documentation Index)
 
-* [01-HLD.md — Architektura wysokopoziomowa (HLD)](docs/pl/01-HLD.md) — cele projektu, strefy bezpieczeństwa VLAN i główne założenia przepływu ruchu.
-* [02-LLD.md — Projekt szczegółowy (LLD)](docs/pl/02-LLD.md) — plan adresacji IPAM, inwentaryzacja sprzętu oraz mapowanie portów fizycznych (`RTR-GW-01` i `SW-CORE-01`).
-* [03-firewall-acl.md — Macierz reguł firewalla](docs/pl/03-firewall-acl.md) — polityka międzystrefowa MikroTik (`chain=forward`) oraz reguły dla AD/DNS i drukowania.
-* [04-verification-checklist.md — Checklista weryfikacyjna](docs/pl/04-verification-checklist.md) — plan testów pozytywnych i negatywnych dla warstw L2/L3, Wi-Fi, AD oraz izolacji backupu.
+* [01-HLD.md](docs/pl/01-HLD.md) — cele projektu, strefy bezpieczeństwa VLAN i główne założenia przepływu ruchu.
+* [02-LLD.md](docs/pl/02-LLD.md) — plan adresacji IPAM, inwentaryzacja sprzętu oraz mapowanie portów fizycznych (`RTR-GW-01` i `SW-CORE-01`).
+* [03-firewall-acl.md](docs/pl/03-firewall-acl.md) — polityka międzystrefowa MikroTik (`chain=forward`) oraz reguły dla AD/DNS i drukowania.
+* [04-verification-checklist.md](docs/pl/04-verification-checklist.md) — plan testów pozytywnych i negatywnych dla warstw L2/L3, Wi-Fi, AD oraz izolacji backupu.
 
 ## Struktura repozytorium
 
