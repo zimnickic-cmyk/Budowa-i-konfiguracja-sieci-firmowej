@@ -81,7 +81,7 @@ Dokumentacja architektoniczna, zanonimizowane eksporty konfiguracji RouterOS ora
 
 ## Topologia sieci
 
-![Topologia sieci firmowej GNS3](docs/screenshots/01-topology/01_GNS3_Topologia.webp)
+![Topologia sieci firmowej GNS3](screenshots/01-topology/01_GNS3_Topologia.webp)
 
 *Rys. 1. Topologia logiczna sieci firmowej
 z segmentacją VLAN w środowisku GNS3.*
